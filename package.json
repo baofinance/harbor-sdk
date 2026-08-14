@@ -1,0 +1,48 @@
+{
+  "name": "@harbor/sdk",
+  "version": "0.1.0",
+  "description": "Thin TypeScript SDK for Harbor markets: addresses, quotes, prices, market state, and tx encoding.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./addresses": "./addresses.json",
+    "./abis/*": "./abis/*"
+  },
+  "files": [
+    "dist",
+    "abis",
+    "addresses.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "viem": "^2.21.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baofinance/harbor-sdk.git"
+  },
+  "homepage": "https://github.com/baofinance/harbor-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/baofinance/harbor-sdk/issues"
+  },
+  "keywords": [
+    "harbor",
+    "defi",
+    "sdk"
+  ]
+}
