@@ -8,8 +8,15 @@ export function listMarkets(status?: MarketConfig["status"]): MarketConfig[] {
   return status ? markets.filter((m) => m.status === status) : markets;
 }
 
+export function resolveMarketId(marketId: string): string {
+  const aliases = (addressBook as { marketIdAliases?: Record<string, string> })
+    .marketIdAliases;
+  return aliases?.[marketId] ?? marketId;
+}
+
 export function getMarket(marketId: string): MarketConfig {
-  const market = addressBook.markets[marketId];
+  const id = resolveMarketId(marketId);
+  const market = addressBook.markets[id];
   if (!market) {
     throw new Error(
       `Unknown Harbor market "${marketId}". Known: ${Object.keys(addressBook.markets).join(", ")}`,

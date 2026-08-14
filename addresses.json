@@ -9,7 +9,7 @@
     "harbor-app/harbor-app-1/src/config/contracts.ts (live + relaunch-pending)",
     "harbor-docs/tech-docs/markets/hausd/* (usd-*)"
   ],
-  "note": "Bind to proxy addresses. Market pages remain the human SoT; this JSON is the machine-readable mirror for integrators/SDK.",
+  "note": "Bind to proxy addresses. Market pages remain the human SoT. App marketId steth-usd == integrator key usd-steth (see marketIdAliases).",
   "markets": {
     "eth-fxusd": {
       "id": "eth-fxusd",
@@ -327,7 +327,8 @@
         "genesisZap": "0x2E70388011a20d8dd80637765F8FA53e01F611ef",
         "peggedTokenZap": "0x103EE4E35C2C1C96bF6C040fd0c0769F0d3f82Eb",
         "leveragedTokenZap": "0x103EE4E35C2C1C96bF6C040fd0c0769F0d3f82Eb"
-      }
+      },
+      "appMarketId": "steth-usd"
     },
     "usd-wbtc": {
       "id": "usd-wbtc",
@@ -348,7 +349,12 @@
         "collateralToken": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
         "wrappedCollateralToken": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
         "underlyingCollateralToken": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
-      }
+      },
+      "appMarketId": "wbtc-usd"
     }
+  },
+  "marketIdAliases": {
+    "steth-usd": "usd-steth",
+    "wbtc-usd": "usd-wbtc"
   }
 }

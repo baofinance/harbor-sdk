@@ -2,6 +2,7 @@ export {
   addressBook,
   getAddresses,
   getMarket,
+  resolveMarketId,
   listMarkets,
 } from "./addresses.js";
 export {
