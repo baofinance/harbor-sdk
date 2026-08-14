@@ -2,8 +2,11 @@ import type { PublicClient } from "viem";
 import { harborPriceAggregatorAbi, minterAbi } from "./abis.js";
 import { getAddresses, getMarket, listMarkets } from "./addresses.js";
 import { encodeTx } from "./encode.js";
+import { encodeZap } from "./encodeZap.js";
+import { createSwapHelpers } from "./swap.js";
 import type {
   HarborPrices,
+  HexAddress,
   MarketState,
   MintQuote,
   MintQuoteInput,
@@ -23,6 +26,11 @@ export type HarborClientOptions = {
    * `50` = 0.5% (bps). Default 50.
    */
   defaultSlippageBps?: number;
+  /**
+   * Optional `Swapper_v1` registry (CREATE3 key `swapper`).
+   * Required for `swap.*` helpers — not published on mainnet address book yet.
+   */
+  swapper?: HexAddress;
 };
 
 function applySlippage(amount: bigint, slippageBps: number): bigint {
@@ -44,9 +52,16 @@ export function createHarborClient(options: HarborClientOptions) {
   }
   const defaultSlippageBps = options.defaultSlippageBps ?? 50;
 
+  const swap = options.swapper
+    ? createSwapHelpers({ publicClient, swapper: options.swapper })
+    : null;
+
   return {
     chainId,
     encodeTx,
+    encodeZap,
+    /** Harbor Swap helpers; null until `swapper` is passed to `createHarborClient`. */
+    swap,
     listMarkets,
     getMarket,
     getAddresses,

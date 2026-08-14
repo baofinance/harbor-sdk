@@ -1,0 +1,44 @@
+[
+  {
+    "type": "function",
+    "name": "getRoute",
+    "inputs": [
+      { "name": "fromToken", "type": "address" },
+      { "name": "toToken", "type": "address" }
+    ],
+    "outputs": [
+      {
+        "name": "routeInfo",
+        "type": "tuple",
+        "components": [
+          { "name": "target", "type": "address" },
+          { "name": "available", "type": "bool" },
+          { "name": "routeCostRatio", "type": "uint256" },
+          { "name": "swapExecutor", "type": "address" }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getRoutesFrom",
+    "inputs": [
+      { "name": "fromToken", "type": "address" },
+      { "name": "targets", "type": "address[]" }
+    ],
+    "outputs": [
+      {
+        "name": "routeInfos",
+        "type": "tuple[]",
+        "components": [
+          { "name": "target", "type": "address" },
+          { "name": "available", "type": "bool" },
+          { "name": "routeCostRatio", "type": "uint256" },
+          { "name": "swapExecutor", "type": "address" }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  }
+]

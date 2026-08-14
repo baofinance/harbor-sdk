@@ -1,0 +1,14 @@
+[
+  {
+    "type": "function",
+    "name": "swap",
+    "inputs": [
+      { "name": "fromToken", "type": "address" },
+      { "name": "toToken", "type": "address" },
+      { "name": "amountIn", "type": "uint256" },
+      { "name": "minAmountOutPerUnitIn", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "amountOut", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  }
+]

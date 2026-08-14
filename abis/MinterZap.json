@@ -1,0 +1,72 @@
+[
+  {
+    "type": "function",
+    "name": "zapNativeAssetToPegged",
+    "inputs": [
+      { "name": "minWrappedCollateralOut", "type": "uint256" },
+      { "name": "receiver", "type": "address" },
+      { "name": "minPeggedOut", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "peggedOut", "type": "uint256" }],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "zapNativeAssetToLeveraged",
+    "inputs": [
+      { "name": "minWrappedCollateralOut", "type": "uint256" },
+      { "name": "receiver", "type": "address" },
+      { "name": "minLeveragedOut", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "leveragedOut", "type": "uint256" }],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "zapBaseAssetToPegged",
+    "inputs": [
+      { "name": "baseAssetAmount", "type": "uint256" },
+      { "name": "minWrappedCollateralOut", "type": "uint256" },
+      { "name": "receiver", "type": "address" },
+      { "name": "minPeggedOut", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "peggedOut", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "zapBaseAssetToLeveraged",
+    "inputs": [
+      { "name": "baseAssetAmount", "type": "uint256" },
+      { "name": "minWrappedCollateralOut", "type": "uint256" },
+      { "name": "receiver", "type": "address" },
+      { "name": "minLeveragedOut", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "leveragedOut", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "zapCollateralToPegged",
+    "inputs": [
+      { "name": "collateralAmount", "type": "uint256" },
+      { "name": "minWrappedCollateralOut", "type": "uint256" },
+      { "name": "receiver", "type": "address" },
+      { "name": "minPeggedOut", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "peggedOut", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "zapCollateralToLeveraged",
+    "inputs": [
+      { "name": "collateralAmount", "type": "uint256" },
+      { "name": "minWrappedCollateralOut", "type": "uint256" },
+      { "name": "receiver", "type": "address" },
+      { "name": "minLeveragedOut", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "leveragedOut", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  }
+]

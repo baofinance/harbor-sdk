@@ -1,0 +1,44 @@
+[
+  {
+    "type": "function",
+    "name": "zapNativeAsset",
+    "inputs": [
+      { "name": "receiver", "type": "address" },
+      { "name": "minWrappedCollateralOut", "type": "uint256" },
+      { "name": "minBaseAssetEquivalentOut", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "sharesOut", "type": "uint256" }],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "zapCollateral",
+    "inputs": [
+      { "name": "collateralAmount", "type": "uint256" },
+      { "name": "minWrappedCollateralOut", "type": "uint256" },
+      { "name": "receiver", "type": "address" }
+    ],
+    "outputs": [{ "name": "sharesOut", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "previewSharesFromBase",
+    "inputs": [{ "name": "baseAssetAmount", "type": "uint256" }],
+    "outputs": [
+      { "name": "sharesOut", "type": "uint256" },
+      { "name": "wrappedCollateralAmount", "type": "uint256" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "previewSharesFromCollateral",
+    "inputs": [{ "name": "collateralAmount", "type": "uint256" }],
+    "outputs": [
+      { "name": "sharesOut", "type": "uint256" },
+      { "name": "wrappedCollateralAmount", "type": "uint256" }
+    ],
+    "stateMutability": "view"
+  }
+]

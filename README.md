@@ -6,7 +6,7 @@ Thin TypeScript helpers for Harbor market integration. Quotes and prices are **o
 
 ```bash
 npm install github:baofinance/harbor-sdk viem
-# after npm publish:
+# after npm publish (requires @harbor org + NPM_TOKEN):
 # npm install @harbor/sdk viem
 ```
 
@@ -24,19 +24,35 @@ const publicClient = createPublicClient({
 
 const harbor = createHarborClient({ publicClient, chainId: 1 });
 
-const market = harbor.getMarket("eth-fxusd");
-const price = await harbor.getPrice("eth-fxusd");
-const state = await harbor.getMarketState("eth-fxusd");
 const quote = await harbor.quoteMint("eth-fxusd", {
   side: "pegged",
   wrappedCollateralIn: 10n ** 18n,
 });
-const tx = harbor.encodeTx.mintPeggedToken({
+
+const mint = harbor.encodeTx.mintPeggedToken({
   marketId: "eth-fxusd",
   wrappedCollateralIn: 10n ** 18n,
   receiver: "0x…",
   minPeggedOut: quote.minOut,
 });
+
+// Optional convenience zaps (market must list genesisZap / peggedTokenZap)
+const zap = harbor.encodeZap.minterCollateralToToken({
+  marketId: "eth-fxusd",
+  side: "pegged",
+  receiver: "0x…",
+  collateralAmount: 10n ** 6n,
+  minWrappedCollateralOut: 0n,
+  minTokenOut: quote.minOut,
+});
+
+// Harbor Swap (Yield/keeper) — pass swapper once deployed
+const withSwap = createHarborClient({
+  publicClient,
+  chainId: 1,
+  swapper: "0x…", // Swapper_v1 CREATE3
+});
+const route = await withSwap.swap!.getRoute("0xFrom", "0xTo");
 ```
 
 ## Surface
@@ -48,12 +64,16 @@ const tx = harbor.encodeTx.mintPeggedToken({
 | `getMarketState` | `collateralRatio`, `leverageRatio`, `config` |
 | `quoteMint` / `quoteRedeem` | `*DryRun` |
 | `encodeTx` | `mint*` / `redeem*` + ERC-20 `approve` |
+| `encodeZap` | Genesis / minter zap helpers |
+| `swap.getRoute` / `encodeSwap` | `Swapper_v1` + executor (optional `swapper` option) |
 
-Docs consumer guide: [harbor-docs → Integrators → SDK](https://github.com/baofinance/harbor-docs/blob/main/tech-docs/integrators/sdk.md).
+Docs: [harbor-docs → Integrators → SDK](https://github.com/baofinance/harbor-docs/blob/main/tech-docs/integrators/sdk.md).
 
-## Status
+## Publish
 
-Scaffold / `0.1.0`. Sync addresses from harbor-docs `static/integrators` when markets change. Oracle adapters and zap helpers are follow-ons.
+1. Add repo secret `NPM_TOKEN` with publish rights to the `@harbor` npm org.  
+2. Bump `version` in `package.json`.  
+3. Create a GitHub Release **or** run the **Publish npm** workflow manually.
 
 ## License
 

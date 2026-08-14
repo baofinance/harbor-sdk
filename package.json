@@ -1,7 +1,7 @@
 {
   "name": "@harbor/sdk",
-  "version": "0.1.0",
-  "description": "Thin TypeScript SDK for Harbor markets: addresses, quotes, prices, market state, and tx encoding.",
+  "version": "0.2.0",
+  "description": "Thin TypeScript SDK for Harbor markets: addresses, quotes, prices, market state, zaps, swap routes, and tx encoding.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -17,12 +17,17 @@
     "dist",
     "abis",
     "addresses.json",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "peerDependencies": {
     "viem": "^2.21.0"
